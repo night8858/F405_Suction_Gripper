@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: Launch ST-Link GDB Server",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}",
+            "preBuild": "${command:st-stm32-ide-debug-launch.build}",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${command:st-stm32-ide-debug-launch.get-projects-binary-from-context1}"
+                }
+            ]
+        },
+        {
+            "name": "STM32 Debug (DAPLink)", // 配置名称
+            "type": "cortex-debug", // 调试器类型
+            "request": "launch", // 调试请求类型
+            "servertype": "openocd", // 使用 OpenOCD 作为调试服务器
+            "serverpath": "D:/OpenOCD-20260121-0.12.0/bin/openocd.exe", // OpenOCD 可执行文件路径
+            "cwd": "${workspaceFolder}", // 工作目录
+            "executable": "${workspaceFolder}/build/Debug/F405_Suction_Gripper.elf",
+            "configFiles": [
+                "${workspaceFolder}/.vscode/openocd-daplink.cfg" // DAPLink 的 OpenOCD 配置文件路径
+            ],
+            "runToEntryPoint": "main", // 运行到 main 函数
+            "device": "STM32F405RGTx", // 目标设备型号
+            "svdFile": "${workspaceFolder}/STM32F4.svd", // SVD 文件路径
+            //"showDevDebugOutput": "raw" // 显示原始 GDB 交互日志，便于排错
+            // "serverArgs": [
+            //     "-d2" // 增加OpenOCD调试级别
+            // ]
+            //"preLaunchTask": "Build Project"                                      // 预启动任务，确保在调试前构建项目
+        }
+    ]
+}
